@@ -22,4 +22,7 @@ public class Review {
     private String quote;
     private String review;
     private int rating;
+
+    @ManyToOne
+    private User user;
 }

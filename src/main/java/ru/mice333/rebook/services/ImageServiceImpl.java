@@ -4,7 +4,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -17,7 +16,7 @@ public class ImageServiceImpl implements ImageService {
     private StorageService storageService;
 
     @Override
-    public String getImage(MultipartFile file, Long id) {
+    public String getImage(MultipartFile file) {
 
         try {
             String fileName = file.getOriginalFilename();
@@ -25,7 +24,7 @@ public class ImageServiceImpl implements ImageService {
             Path path = Paths.get("uploads/" + fileName);
 
             Files.createDirectories(path.getParent());
-            return storageService.saveFileToBucket(Files.write(path, file.getBytes()).toFile(), id);
+            return storageService.saveFileToBucket(Files.write(path, file.getBytes()).toFile());
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

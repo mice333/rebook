@@ -1,3 +1,4 @@
+<#import "base.ftlh" as base/>
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,40 +7,51 @@
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/review.css">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.png">
     <title>Rebook</title>
 </head>
 <body>
+<@base.nav id="1"/>
     <div class="container">
         <h1>Book Review</h1>
         <form method="post" action="/reviews/new" enctype="multipart/form-data">
             <div class="form-header">
                 <div class="left">
+                    <img class="hidden" id="blah" src="#" alt="your image" width="150px" />
                     <input accept="image/*" type='file' id="imgInp" name="image" />
-                    <img id="blah" src="#" alt="your image" width="150px" />
                 </div>
                 <div class="right">
                     <label for="title">Title</label><br>
-                    <input type="text" name="title"><br>
+                    <input type="text" name="title" autocomplete="off"><br>
                     <label for="author">Author</label><br>
-                    <input type="text" name="author"><br>
+                    <input type="text" name="author" autocomplete="off"><br>
                     <label for="genre">Genre</label><br>
-                    <input type="text" name="genre"><br>
+                    <input type="text" name="genre" autocomplete="off"><br>
                 </div>
             </div>
             <div class="form-info">
                 <div>
                     <label for="dateStarted">Date Started</label><br>
-                    <input type="text" name="dateStarted"><br>
+                    <input type="text" name="dateStarted" autocomplete="off"><br>
                     <label for="dateFinished">Date Finished</label><br>
-                    <input type="text" name="dateFinished"><br>
+                    <input type="text" name="dateFinished" autocomplete="off"><br>
                 </div>
                 <div>
+                    <ul>
+                        <li>
                             <label for="">Page book</label>
                             <input type="radio" name="bookType" value="pageBook" id="pageBook">
+                        </li>
+                        <li>
                             <label for="">E-book</label>
                             <input type="radio" name="bookType" value="eBook" id="eBook">
+                        </li>
+                        <li>
                             <label for="">Audience</label>
                             <input type="radio" name="bookType" value="audience" id="audience">
+                        </li>
+                    </ul>
                 </div>
             </div>
             <div class="form-description">
@@ -62,8 +74,7 @@
                     <label for="star-1" title="Оценка «1»"></label>
                 </div>
             </div>
-
-            <input type="submit" value="Submit">
+            <button type="submit">Создать</button>
         </form>
     </div>
 
