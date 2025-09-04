@@ -52,7 +52,7 @@ public class ReviewController {
         return "edit-review";
     }
 
-    @PutMapping("/review/{id}")
+    @PostMapping("/review/{id}")
     public String updateReview(@PathVariable Long id, @ModelAttribute ReviewDTO reviewDTO) {
         reviewService.editReview(id, reviewDTO);
         return "redirect:/reviews/my";

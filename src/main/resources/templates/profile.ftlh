@@ -1,4 +1,3 @@
-<#import "base.ftlh" as base/>
 <!doctype html>
 <html lang="en">
 <head>
@@ -12,16 +11,19 @@
     <title>Профиль пользователя ${user.username}</title>
 </head>
 <body>
-<@base.nav id="1"/>
     <div class="container">
         <div class="profile-header">
             <div class="profile-info">
                 <img src="${user.avatar}" alt="" width="64px">
                 <h3>${user.username}</h3>
             </div>
-            <div>
-                <button>Настроить</button>
-            </div>
+            <#if isOwner>
+                <div>
+                    <a href="/user/${id}/settings/info">
+                        <button>Настроить</button>
+                    </a>
+                </div>
+            </#if>
         </div>
         <hr>
         <div class="profile-reviews">
